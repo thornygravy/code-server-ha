@@ -1,0 +1,38 @@
+- id: '1'
+  alias: Porch at sunset
+  trigger:
+    - platform: sun
+      event: sunset
+      offset: "-00:15:00"
+    - platform: state
+      entity_id: binary_sensor.door
+      to: "on"
+      for: "00:05:00"
+    - platform: numeric_state
+      entity_id: sensor.temp
+      above: 70
+  condition:
+    - condition: state
+      entity_id: input_boolean.guest_mode
+      state: "off"
+  action:
+    - service: light.turn_on
+      target:
+        entity_id: light.porch
+      data:
+        brightness_pct: 60
+    - delay: "00:01:00"
+    - choose:
+        - conditions:
+            - condition: time
+              after: "22:00:00"
+          sequence:
+            - service: notify.phones
+              data:
+                message: Late
+    - if:
+        - condition: template
+          value_template: "{{ true }}"
+      then:
+        - service: script.bedtime
+  mode: single

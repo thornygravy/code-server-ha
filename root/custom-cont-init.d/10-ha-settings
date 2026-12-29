@@ -1,0 +1,9 @@
+#!/bin/bash
+# Copy the Home Assistant editor settings in on first run only.
+target=/config/data/User/settings.json
+if [[ ! -e "$target" ]]; then
+    mkdir -p /config/data/User
+    cp /defaults/ha-settings.json "$target"
+    lsiown -R abc:abc /config/data
+    echo "Installed default Home Assistant settings"
+fi

@@ -1,0 +1,5 @@
+- id: '9'
+  name: Movie
+  entities:
+    light.tv:
+      state: "on"

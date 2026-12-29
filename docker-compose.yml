@@ -1,0 +1,20 @@
+services:
+  code-server:
+    image: ghcr.io/thornygravy/code-server-ha:latest
+    container_name: code-server
+    ports:
+      - 8443:8443              # change the left side if 8443 is taken
+    environment:
+      - PUID=1000               # the owner of your Home Assistant config folder (run `ls -ln` to see it)
+      - PGID=1000
+      - TZ=America/New_York
+      - PASSWORD=${CODE_SERVER_PASSWORD:?set this in .env}
+      - DEFAULT_WORKSPACE=/ha-config
+      - HASS_SERVER=http://host.docker.internal:8123   # for auto-completion of your own entities
+      - HASS_TOKEN=${HASS_TOKEN:-}                     # a long-lived access token from your Home Assistant profile page
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    volumes:
+      - /appdata/code-server/config:/config
+      - /appdata/homeassistant/config:/ha-config
+    restart: unless-stopped

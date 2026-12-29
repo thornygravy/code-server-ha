@@ -1,0 +1,41 @@
+{
+  "files.associations": {
+    "**/esphome/**/*.yaml": "yaml",
+    "*.yaml": "home-assistant"
+  },
+  "files.exclude": {
+    "**/__pycache__": true,
+    "**/.cloud": true,
+    "**/.storage": true,
+    "**/*.db": true,
+    "**/*.db-shm": true,
+    "**/*.db-wal": true,
+    "**/deps/**": true
+  },
+  "files.watcherExclude": {
+    "**/__pycache__/**": true,
+    "**/.storage/**": true,
+    "**/*.db*": true,
+    "**/*.log*": true,
+    "**/deps/**": true
+  },
+  "yaml.customTags": [
+    "!env_var scalar",
+    "!include scalar",
+    "!include_dir_list scalar",
+    "!include_dir_merge_list scalar",
+    "!include_dir_merge_named scalar",
+    "!include_dir_named scalar",
+    "!input scalar",
+    "!secret scalar"
+  ],
+  "[home-assistant]": {
+    "editor.insertSpaces": true,
+    "editor.tabSize": 2,
+    "editor.quickSuggestions": { "other": true, "comments": false, "strings": true }
+  },
+  "extensions.autoUpdate": false,
+  "extensions.autoCheckUpdates": false,
+  "security.workspace.trust.enabled": false,
+  "telemetry.telemetryLevel": "off"
+}

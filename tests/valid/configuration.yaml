@@ -1,0 +1,41 @@
+default_config:
+homeassistant:
+  name: Home
+  time_zone: America/New_York
+  customize: !include customize.yaml
+recorder:
+  purge_keep_days: 7
+http:
+  use_x_forwarded_for: true
+  trusted_proxies:
+    - 172.16.0.0/12
+automation: !include automations.yaml
+script: !include scripts.yaml
+scene: !include scenes.yaml
+template:
+  - sensor:
+      - name: Outdoor Temp Avg
+        unit_of_measurement: "°F"
+        device_class: temperature
+        state: "{{ states('sensor.a') | float(0) }}"
+input_boolean:
+  guest_mode:
+    name: Guest
+mqtt:
+  sensor:
+    - name: Freezer
+      state_topic: home/freezer
+      device_class: temperature
+sensor:
+  - platform: history_stats
+    name: TV
+    entity_id: media_player.tv
+    state: "on"
+    type: time
+    start: "{{ now().replace(hour=0, minute=0, second=0) }}"
+    end: "{{ now() }}"
+notify:
+  - platform: group
+    name: phones
+    services:
+      - service: mobile_app_phone
